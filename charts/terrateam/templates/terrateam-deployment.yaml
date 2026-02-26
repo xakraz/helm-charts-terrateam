@@ -5,13 +5,13 @@ kind: Deployment
 metadata:
   name: {{ template "application.name" $ }}-{{ .Values.terrateam.name }}
   namespace: {{ template "application.namespace" $ }}
-  {{- with (mergeOverwrite .Values.global.annotations .Values.terrateam.annotations) }}
+  {{- with (mergeOverwrite (dict) .Values.global.annotations .Values.terrateam.annotations) }}
   annotations:
     {{- toYaml . | nindent 4 }}
   {{- end }}
   labels:
     {{- include "terrateam.labels" $ | nindent 4 }}
-    {{- with (mergeOverwrite .Values.global.labels .Values.terrateam.labels) }}
+    {{- with (mergeOverwrite (dict) .Values.global.labels .Values.terrateam.labels) }}
     {{- toYaml . | nindent 4 }}
     {{- end }}
 spec:
@@ -24,17 +24,17 @@ spec:
       {{- include "terrateam.selectorLabels" $ | nindent 6 }}
   template:
     metadata:
-      {{- with (mergeOverwrite .Values.global.annotations .Values.terrateam.annotations) }}
+      {{- with (mergeOverwrite (dict) .Values.global.annotations .Values.terrateam.annotations) }}
       annotations:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       labels:
         {{- include "terrateam.labels" $ | nindent 8 }}
-        {{- with (mergeOverwrite .Values.global.labels .Values.terrateam.labels) }}
+        {{- with (mergeOverwrite (dict) .Values.global.labels .Values.terrateam.labels) }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
     spec:
-      {{- with (mergeOverwrite .Values.global.nodeSelector .Values.terrateam.nodeSelector) }}
+      {{- with (mergeOverwrite (dict) .Values.global.nodeSelector .Values.terrateam.nodeSelector) }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
       {{- end }}
@@ -42,11 +42,11 @@ spec:
       tolerations:
         {{- toYaml . | nindent 8 }}
       {{- end }}
-      {{- with (mergeOverwrite .Values.global.affinity .Values.terrateam.affinity) }}
+      {{- with (mergeOverwrite (dict) .Values.global.affinity .Values.terrateam.affinity) }}
       affinity:
         {{- toYaml . | nindent 8 }}
       {{- end }}
-      {{- with (mergeOverwrite .Values.global.securityContext .Values.terrateam.securityContext) }}
+      {{- with (mergeOverwrite (dict) .Values.global.securityContext .Values.terrateam.securityContext) }}
       securityContext:
         {{- toYaml . | nindent 8 }}
       {{- end }}
